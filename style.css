@@ -1,0 +1,608 @@
+/* ===== Variables de Color y Estilos Globales ===== */
+:root {
+    --primary-color: #006d77; /* Teal más oscuro y profesional */
+    --secondary-color: #83c5be; /* Teal más claro para acentos */
+    --light-bg: #f8fbfb; /* Fondo muy claro */
+    --alt-bg: #e6f6f5; /* Fondo alterno para secciones */
+    --dark-text: #2c3e50; /* Texto oscuro, casi negro */
+    --light-text: #ffffff;
+    --grey-text: #5e6d7a;
+    --border-color: #e0e6eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dark-text);
+    line-height: 1.6;
+    background: var(--light-bg);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.6rem; }
+
+p {
+    margin-bottom: 15px;
+    color: var(--grey-text);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Clases de utilidad */
+.section-padding {
+    padding: 80px 0;
+}
+.section-alt-bg {
+    background: var(--alt-bg);
+}
+.mt-30 { margin-top: 30px; }
+.mt-40 { margin-top: 40px; }
+.card-img {
+    max-width: 100%;
+    height: 200px; /* Altura fija para uniformidad */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsión */
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* ===== Botones Reutilizables ===== */
+.btn-primary,
+.btn-primary-outline {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--light-text);
+    border: 2px solid var(--primary-color);
+}
+.btn-primary:hover {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--dark-text);
+}
+
+.btn-primary-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.btn-primary-outline:hover {
+    background: var(--primary-color);
+    color: var(--light-text);
+}
+
+
+/* ===== Navbar ===== */
+.navbar {
+    background: var(--light-text);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Asegura que esté por encima de todo */
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar nav ul {
+    display: flex;
+}
+
+.navbar nav li {
+    margin-left: 30px;
+}
+
+.navbar nav .nav-link {
+    font-weight: 600;
+    color: var(--grey-text);
+    padding: 5px 0;
+    position: relative;
+}
+
+.navbar nav .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease-in-out;
+}
+.navbar nav .nav-link:hover::after,
+.navbar nav .nav-link.active::after {
+    width: 100%;
+}
+.navbar nav .nav-link.active {
+    color: var(--primary-color);
+}
+
+
+/* ===== Hero Section (Inicio) ===== */
+.hero {
+    background: linear-gradient(rgba(0, 109, 119, 0.8), rgba(0, 109, 119, 0.6)), url('https://via.placeholder.com/1800x900/006d77/ffffff?text=Tu+Bienestar+Mental') no-repeat center center/cover;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--light-text);
+    position: relative; /* Para el overlay si se añade video */
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    color: var(--light-text);
+    font-size: 3.8rem;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    margin-bottom: 25px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 40px;
+}
+
+/* ===== About Preview ===== */
+.about-preview {
+    text-align: center;
+    background: var(--light-bg);
+}
+.about-preview p {
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1rem;
+}
+
+/* ===== Quick Actions (Inicio) ===== */
+.quick-actions .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    background: var(--alt-bg);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.action-card {
+    background: var(--light-text);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.action-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.action-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+.action-card p {
+    margin-bottom: 25px;
+}
+
+/* ===== Nosotros Section ===== */
+.nosotros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+.nosotros-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.nosotros-text h3 {
+    margin-top: 30px;
+}
+.nosotros-text p {
+    font-size: 1.05rem;
+}
+
+/* ===== Servicios Section ===== */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+.servicio-card {
+    background: var(--light-text);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    padding-bottom: 30px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.servicio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.servicio-card img {
+    border-radius: 8px 8px 0 0;
+}
+.servicio-card h3 {
+    margin: 20px 0 15px;
+    color: var(--primary-color);
+}
+.servicio-card ul {
+    margin: 0 20px;
+    text-align: left;
+    color: var(--grey-text);
+    padding-left: 10px;
+}
+.servicio-card li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+.servicio-card li::before {
+    content: '✔️'; /* Icono de check */
+    margin-right: 8px;
+    color: var(--secondary-color);
+}
+
+/* ===== Psicólogos Section ===== */
+.psicologos-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    align-items: center;
+}
+.psicologos-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.psicologos-text ul {
+    margin-top: 20px;
+    list-style: none; /* Asegura que no haya bullets por defecto */
+    padding-left: 0;
+}
+.psicologos-text li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    color: var(--grey-text);
+}
+.psicologos-text li::before {
+    content: '➡️'; /* Icono de flecha */
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+
+/* ===== Recursos Section ===== */
+.recursos-grid, .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.recurso-card, .blog-post-card {
+    background: var(--light-text);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.recurso-card:hover, .blog-post-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.recurso-card h3, .blog-post-card h3 {
+    margin: 20px 20px 10px;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+.recurso-card p, .blog-post-card p {
+    padding: 0 20px 20px;
+    font-size: 0.95rem;
+}
+.blog-post-card .read-more {
+    display: block;
+    padding: 10px 20px 20px;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+.blog-post-card .read-more:hover {
+    text-decoration: underline;
+}
+
+/* ===== Contacto Section ===== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: flex-start;
+}
+.contact-info {
+    padding-right: 20px;
+}
+.contact-info p {
+    font-size: 1.05rem;
+}
+.social-links {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+.social-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+.social-icon:hover {
+    transform: scale(1.1);
+}
+
+.contact-form, .agenda-form {
+    background: var(--light-text);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+.contact-form h3, .agenda-form h3 {
+    margin-bottom: 25px;
+    color: var(--dark-text);
+}
+.contact-form input,
+.contact-form textarea,
+.agenda-form input,
+.agenda-form select,
+.agenda-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: var(--dark-text);
+}
+.contact-form input:focus,
+.contact-form textarea:focus,
+.agenda-form input:focus,
+.agenda-form select:focus,
+.agenda-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 109, 119, 0.2);
+}
+.contact-form button, .agenda-form button {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+}
+
+
+/* ===== Agenda Section ===== */
+.agenda-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: flex-start;
+}
+.agenda-info {
+    padding-right: 20px;
+}
+.agenda-info p {
+    font-size: 1.05rem;
+}
+.agenda-image {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--primary-color);
+    color: rgba(255,255,255,0.9);
+    padding: 60px 0 20px 0;
+    font-size: 0.95rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.footer-col h3 {
+    color: var(--light-text);
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+.footer-col h4 {
+    color: var(--light-text);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    color: rgba(255,255,255,0.8);
+    transition: color 0.3s ease;
+}
+.footer-col a:hover {
+    color: var(--light-text);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+}
+
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.3rem; }
+
+    .navbar nav ul {
+        display: none; /* O implementar un menú hamburguesa real */
+    }
+    .navbar .btn-primary-outline {
+        padding: 8px 18px;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .nosotros-grid,
+    .psicologos-content,
+    .contact-layout,
+    .agenda-layout {
+        grid-template-columns: 1fr; /* Una columna en pantallas más pequeñas */
+        text-align: center;
+    }
+    .nosotros-image, .psicologos-image, .agenda-image {
+        margin-top: 30px;
+    }
+    .contact-info, .agenda-info {
+        padding-right: 0;
+    }
+    .social-links {
+        justify-content: center;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-col h4 {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .navbar .logo {
+        margin-bottom: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .quick-actions .container,
+    .servicios-grid,
+    .recursos-grid,
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+    .action-card, .servicio-card, .recurso-card, .blog-post-card {
+        padding: 25px;
+    }
+
+    .contact-form, .agenda-form {
+        padding: 25px;
+    }
+}
+
+
+/* ===== Estilos para JavaScript (Animaciones) ===== */
+.content-section {
+    display: none;
+    animation: fadeIn 0.8s ease-out forwards; /* 'forwards' mantiene el estado final de la animación */
+}
+.content-section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
